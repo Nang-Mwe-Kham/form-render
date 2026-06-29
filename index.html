@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Render</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <form
+      action="https://teach-backend-fawn.vercel.app/api/product"
+      method="POST"
+      enctype="multipart/form-data"
+    >
+      <fieldset>
+        <legend>General Info</legend>
+
+        <div class="field field--inline">
+          <label for="itemName">Item Name</label>
+          <input type="text" id="itemName" name="itemName" required />
+        </div>
+
+        <div class="field field--textarea">
+          <label for="itemDescription">Description</label>
+          <textarea
+            id="itemDescription"
+            name="itemDescription"
+            required
+          ></textarea>
+        </div>
+
+        <div class="field field--inline">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="notSpecified">notSpecified</option>
+            <option value="consumption">Consumption</option>
+            <option value="household">Household</option>
+            <option value="electronic">Electronic</option>
+            <option value="gadget">Gadget</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Misc.</legend>
+
+        <div class="field field--inline">
+          <label for="inventoryAmount">Inventory Amount</label>
+          <input
+            type="number"
+            id="inventoryAmount"
+            name="inventoryAmount"
+            required
+          />
+        </div>
+
+        <div class="field field--inline">
+          <label for="listPrice">List price</label>
+          <input type="number" id="listPrice" name="listPrice" required />
+        </div>
+
+        <div class="field field--choice-group">
+          <label>Available Stores</label>
+          <div class="choices">
+            <label
+              ><input
+                type="checkbox"
+                id="bangkok"
+                name="availableStore[]"
+                value="Bangkok"
+              />Bangkok</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                id="pattaya"
+                name="availableStore[]"
+                value="Pattaya"
+              />Pattaya</label
+            >
+            <label
+              ><input
+                type="checkbox"
+                id="phuket"
+                name="availableStore[]"
+                value="Phuket"
+              />Phuket</label
+            >
+          </div>
+        </div>
+
+        <div class="field field--choice-group">
+          <label>Status</label>
+          <div class="choices choices--radio">
+            <label
+              ><input
+                type="radio"
+                id="active"
+                name="status"
+                value="Active"
+              />Active</label
+            >
+            <label
+              ><input
+                type="radio"
+                id="inactive"
+                name="status"
+                value="Inactive"
+              />Inactive</label
+            >
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Staff</legend>
+
+        <div class="field field--inline">
+          <label for="staffEmail">Staff Email</label>
+          <input type="email" id="staffEmail" name="staffEmail" required />
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <input type="submit" value="Submit Form" />
+      </div>
+    </form>
+  </body>
+</html>
